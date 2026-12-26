@@ -1,0 +1,54 @@
+# Pages CMS panelinin tarifi (app.pagescms.org).
+# name  = content/menu.json içindeki anahtar. Değiştirilirse js/ui/menu-list.js de değişmeli.
+# label = panelde görünen yazı. Serbestçe değiştirilebilir.
+# Dikkat: menu.json'da olup burada tarif edilmeyen alanlar, panelden kaydedince silinir.
+
+content:
+  - name: menu
+    label: Menü
+    type: file
+    path: content/menu.json
+    fields:
+      - name: categories
+        label: Kategoriler
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Kategori adı
+            type: string
+            required: true
+          - name: shortName
+            label: Kısa ad
+            description: "Mobildeki kısayol düğmesinde görünür. Boş bırakılırsa kategori adı kullanılır."
+            type: string
+          - name: items
+            label: Ürünler
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name} · ₺{price}"
+            fields:
+              - name: name
+                label: Ürün adı
+                type: string
+                required: true
+              - name: desc
+                label: Açıklama
+                description: "Tek kısa cümle yeterli."
+                type: string
+              - name: price
+                label: Fiyat (₺)
+                description: "Yalnızca sayı yaz, ₺ işaretini site ekler. Boş bırakılırsa ₺— görünür."
+                type: number
+                options:
+                  min: 0
+              - name: soldOut
+                label: Tükendi
+                description: "Açıksa fiyatın yerinde \"Tükendi\" yazar."
+                type: boolean
+                default: false

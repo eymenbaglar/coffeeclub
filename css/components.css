@@ -1,0 +1,187 @@
+/* Bileşenler: butonlar, sekmeler, kartlar, yer tutucular */
+
+/* ---------- Butonlar (pill) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0.8rem 1.75rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-soft),
+    color var(--dur-fast) var(--ease-soft),
+    border-color var(--dur-fast) var(--ease-soft),
+    transform var(--dur-fast) var(--ease-soft),
+    box-shadow var(--dur-fast) var(--ease-soft);
+}
+.btn:active { transform: scale(0.97); }
+
+.btn--primary {
+  background: var(--color-mocha);
+  color: var(--color-cream);
+  box-shadow: var(--shadow-sm);
+}
+.btn--secondary {
+  background: transparent;
+  color: var(--color-espresso);
+  border-color: var(--color-latte);
+}
+/* Koyu zemin / fotoğraf üstü */
+.btn--ghost {
+  background: rgba(251, 247, 242, 0.12);
+  color: var(--color-foam);
+  border-color: rgba(243, 233, 221, 0.55);
+  backdrop-filter: blur(6px);
+}
+.btn--sm { min-height: 44px; padding: 0.6rem 1.25rem; font-size: 0.9375rem; }
+
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--color-roast); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn--secondary:hover { background: var(--color-cream); border-color: var(--color-roast); transform: translateY(-2px); }
+  .btn--ghost:hover { background: var(--color-foam); color: var(--color-espresso); transform: translateY(-2px); }
+}
+
+/* ---------- Başlık yardımcıları ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-caramel);
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+.section-title { font-size: var(--fs-h2); margin-bottom: var(--space-5); }
+.section-head { max-width: 640px; margin-bottom: var(--space-7); }
+
+/* ---------- Sekmeler (pill grubu, kayan gösterge) ---------- */
+.tabs__list {
+  position: relative;
+  display: flex;
+  gap: var(--space-1);
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: var(--space-6);
+  padding: 6px;
+  background: var(--color-cream);
+  border-radius: var(--radius-pill);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs__list::-webkit-scrollbar { display: none; }
+
+.tabs__indicator {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: calc(100% - 12px);
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-mocha);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+.tabs__tab {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--color-roast);
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease-soft);
+}
+.tabs__tab[aria-selected="true"] { color: var(--color-cream); }
+/* JS yokken gösterge çalışmaz: seçili sekme kendi zeminini alır */
+html:not(.js) .tabs__tab[aria-selected="true"] { background: var(--color-mocha); }
+@media (hover: hover) {
+  .tabs__tab:not([aria-selected="true"]):hover { color: var(--color-espresso); }
+}
+
+/* ---------- Kartlar ---------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-5);
+}
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(216, 191, 163, 0.6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-soft), box-shadow var(--dur-base) var(--ease-soft);
+}
+@media (hover: hover) {
+  .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+}
+.menu-card__img { aspect-ratio: 4 / 3; border-radius: 0; }
+.menu-card__body { position: relative; padding: var(--space-5); }
+.menu-card__body h3 { font-size: var(--fs-h3); margin-bottom: var(--space-2); padding-right: 4.5rem; }
+.menu-card__body p { color: var(--color-roast); font-size: var(--fs-sm); }
+.price {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-sage-soft);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.review-card {
+  flex: none;
+  width: min(80vw, 360px);
+  padding: var(--space-6);
+  background: var(--color-foam);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.review-card p { font-size: var(--fs-lg); margin-bottom: var(--space-4); }
+.review-card span { font-family: var(--font-heading); font-weight: 500; color: var(--color-roast); }
+
+/* ---------- Görsel yer tutucu (gerçek görseller gelince kaldırılacak) ---------- */
+.placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(201, 139, 79, 0.25), transparent 60%),
+    linear-gradient(135deg, var(--color-latte), var(--color-cream));
+  color: var(--color-roast);
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  text-align: center;
+}

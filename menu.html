@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menü | CoffeeClub</title>
+  <meta name="description" content="CoffeeClub menüsü: sıcak kahveler, soğuk içecekler, tatlılar ve kahvaltı.">
+  <meta name="theme-color" content="#2B1A12">
+  <meta property="og:title" content="Menü | CoffeeClub">
+  <meta property="og:description" content="Sıcak kahveler, soğuk içecekler, tatlılar ve kahvaltı.">
+  <meta property="og:image" content="assets/images/hero/hero-og.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/coffeeclub-mark.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/menu.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="CoffeeClub ana sayfa">
+        <img src="assets/logo/coffeeclub-mark-light.svg" alt="" width="34" height="41">
+        <span class="brand__name">Coffee<span>Club</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü" data-nav>
+        <ul class="site-nav__list">
+          <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+          <li><a href="menu.html" aria-current="page">Menü</a></li>
+          <li><a href="index.html#galeri">Galeri</a></li>
+          <li><a href="index.html#yorumlar">Yorumlar</a></li>
+          <li><a href="index.html#iletisim">İletişim</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm site-nav__cta" href="index.html#iletisim">Rezervasyon</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç" data-nav-toggle>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ BAŞLIK ============ -->
+    <section class="menu-hero" aria-labelledby="menu-page-title">
+      <div class="container">
+        <p class="eyebrow" data-hero-item>CoffeeClub</p>
+        <h1 class="menu-hero__title" id="menu-page-title" data-hero-item>Menü</h1>
+        <p class="menu-hero__lead" data-hero-item>Kahveni seç, yanına bir tatlı ekle, gerisini bize bırak.</p>
+      </div>
+    </section>
+
+    <!-- ============ MENÜ KÂĞIDI ============ -->
+    <!-- Ürünler ve fiyatlar content/menu.json dosyasındadır; js/ui/menu-list.js aşağıdaki şablonlarla çizer -->
+    <div class="menu-page">
+      <nav class="menu-nav" aria-label="Menü kategorileri" data-menu-nav>
+        <ul class="menu-nav__list"></ul>
+      </nav>
+
+      <div class="container">
+        <div class="menu-sheet" data-menu-sheet>
+          <div class="menu-sheet__col" data-menu-col="first">
+            <div class="menu-sheet__mug" data-reveal>
+              <img src="assets/images/coffees/caramel-latte.webp" width="900" height="900" loading="lazy" alt="CoffeeClub logolu kupada Caramel Latte">
+            </div>
+          </div>
+          <div class="menu-sheet__col" data-menu-col="rest"></div>
+          <p class="menu-sheet__note" role="alert" data-menu-error hidden>Menü şu anda yüklenemedi. Sayfayı yenileyebilir ya da ekibimize sorabilirsin.</p>
+          <noscript><p class="menu-sheet__note">Menüyü görmek için tarayıcında JavaScript'i açman gerekiyor.</p></noscript>
+          <p class="menu-sheet__note">Alerjen ve içerik bilgisi için lütfen ekibimize danış.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <img src="assets/logo/coffeeclub-logo-light.svg" alt="CoffeeClub" width="160" height="124" loading="lazy">
+      <p>© <span data-year>2026</span> CoffeeClub. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- ============ MENÜ ŞABLONLARI ============ -->
+  <template id="tpl-menu-cat">
+    <section class="menu-cat" data-menu-cat data-reveal>
+      <h2 class="menu-cat__title"></h2>
+      <ul class="menu-cat__list"></ul>
+    </section>
+  </template>
+  <template id="tpl-menu-item">
+    <li class="menu-item">
+      <div class="menu-item__row"><h3></h3><span class="menu-item__dots" aria-hidden="true"></span><span class="menu-item__price"></span></div>
+      <p></p>
+    </li>
+  </template>
+
+  <!-- GSAP 3 + ScrollTrigger (ücretsiz, tüm eklentiler dahil) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" role="img" aria-label="CoffeeClub">
+  <title>CoffeeClub</title>
+  <g transform="translate(0 0)">
+    <path d="M120 40 C110 37 104 36 98 36 C58 36 36 74 36 122 C36 172 58 204 98 204 C104 204 110 203 120 200"
+          fill="none" stroke="#2B1A12" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="104" y="17" width="76" height="44" rx="18" fill="#2B1A12"/>
+    <rect x="104" y="176" width="76" height="50" rx="18" fill="#2B1A12"/>
+    <rect x="100" y="17" width="40" height="38" fill="#2B1A12"/>
+    <rect x="100" y="185" width="40" height="41" fill="#2B1A12"/>
+    <path d="M100 92 C90 104 110 112 100 126 C92 138 106 146 101 156" fill="none" stroke="#C98B4F" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

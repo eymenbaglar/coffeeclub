@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoffeeClub | Kahvenin buluşma noktası</title>
+  <meta name="description" content="CoffeeClub: özenle demlenmiş kahveler, ev yapımı tatlılar ve sıcak bir mekân.">
+  <meta name="theme-color" content="#2B1A12">
+  <meta property="og:title" content="CoffeeClub">
+  <meta property="og:description" content="Özenle demlenmiş kahveler, ev yapımı tatlılar ve sıcak bir mekân.">
+  <meta property="og:image" content="assets/images/hero/hero-og.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/coffeeclub-mark.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/images/hero/hero-1600.webp"
+        imagesrcset="assets/images/hero/hero-1000.webp 1000w, assets/images/hero/hero-1600.webp 1600w, assets/images/hero/hero-2400.webp 2400w"
+        imagesizes="100vw" media="(min-width: 768px)">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- İçerik JS olmadan da görünür; animasyonlar yalnızca .js sınıfı varken gizleyip açar -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- Malzeme ikonları (Lucide çizgi stili, 24px ızgara) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-espresso" viewBox="0 0 24 24"><path d="M5 8h12v5a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H16.5"/><path d="M3 21h16"/><path d="M9 2.5c-.8 1 .8 2 0 3M12.5 2.5c-.8 1 .8 2 0 3"/></symbol>
+    <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 2h6v3l2.5 3.5V21a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V8.5L9 5Z"/><path d="M6.5 12h11"/><path d="M9 5h6"/><path d="M10 16.5c1 .8 3 .8 4 0"/></symbol>
+    <symbol id="i-foam" viewBox="0 0 24 24"><path d="M7 17.5a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17.2 8.6a4.5 4.5 0 0 1 .3 8.9Z"/><path d="M6 21h12"/><circle cx="9.5" cy="12.5" r=".6"/><circle cx="13.5" cy="11" r=".6"/></symbol>
+    <symbol id="i-caramel" viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-cocoa" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(35 12 12)"/><path d="M16.5 5.5c-3 1.5-3.5 4-4.5 6.5s-1.5 5-4.5 6.5"/></symbol>
+    <symbol id="i-chocolate" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 9h14M5 15h14M12 3v18"/></symbol>
+    <symbol id="i-cream" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M5.5 20c0-3 2.5-4.5 6.5-4.5s6.5 1.5 6.5 4.5"/><path d="M7.5 15.8c0-2.3 2-3.8 4.5-3.8s4.5 1.5 4.5 3.8"/><path d="M9.5 12.2c0-2 1.2-3.2 2.5-5.7 1.3 2.5 2.5 3.7 2.5 5.7"/></symbol>
+    <symbol id="i-syrup" viewBox="0 0 24 24"><path d="M10 2h4v4l2.5 3.5V21a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V9.5L10 6Z"/><path d="M7.5 13h9v5h-9z"/></symbol>
+    <symbol id="i-hazelnut" viewBox="0 0 24 24"><path d="M12 8c4.4 0 7 3.2 7 6.8S15.9 21 12 21s-7-2.6-7-6.2S7.6 8 12 8Z"/><path d="M7 10c.5-3.5 2.6-6 5-6s4.5 2.5 5 6"/><path d="M12 4V2.5"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="CoffeeClub ana sayfa">
+        <img src="assets/logo/coffeeclub-mark-light.svg" alt="" width="34" height="41">
+        <span class="brand__name">Coffee<span>Club</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü" data-nav>
+        <ul class="site-nav__list">
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="menu.html">Menü</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#yorumlar">Yorumlar</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm site-nav__cta" href="#iletisim">Rezervasyon</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç" data-nav-toggle>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <picture class="hero__media">
+        <source media="(max-width: 767px)"
+                srcset="assets/images/hero/hero-mobile-640.webp 640w, assets/images/hero/hero-mobile-1000.webp 1000w"
+                sizes="100vw">
+        <img src="assets/images/hero/hero-1600.webp"
+             srcset="assets/images/hero/hero-1000.webp 1000w, assets/images/hero/hero-1600.webp 1600w, assets/images/hero/hero-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1029" fetchpriority="high"
+             alt="CoffeeClub teslim tezgâhında, logolu iki krem kupa içinde köpüklü kahve; arkada sıcak ışıklı kafe salonu ve yeşil bitkiler.">
+      </picture>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="eyebrow" data-hero-item>Kahvenin buluşma noktası</p>
+        <h1 class="hero__title" id="hero-title" data-hero-item>
+          Her fincanda<br><span>sıcak bir merhaba.</span>
+        </h1>
+        <p class="hero__lead" data-hero-item>
+          Özenle seçilmiş çekirdekler, ustaca demlenmiş kahveler ve ev yapımı tatlılar. Kahveni al, kulübe katıl.
+        </p>
+        <div class="hero__actions" data-hero-item>
+          <a class="btn btn--primary" href="menu.html">Menüyü Gör</a>
+          <a class="btn btn--ghost" href="#iletisim">Bizi Ziyaret Et</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MOTION: KAHVENİN İÇİNDE NE VAR? ============ -->
+    <section class="motion-stage" id="motion-stage" aria-labelledby="ms-title" data-motion-stage>
+      <div class="ms container" data-ms-pin>
+        <div class="ms__head">
+          <p class="eyebrow">İçinde ne var?</p>
+          <h2 class="ms__heading" id="ms-title">Kahveni yakından tanı</h2>
+        </div>
+
+        <div class="ms__panel">
+          <div class="ms__info" aria-live="polite" data-ms-info>
+            <p class="ms__count"><span data-ms-index>01</span> <span aria-hidden="true">/</span> <span data-ms-total>05</span></p>
+            <h3 class="ms__name" data-ms-name>Caramel Latte</h3>
+            <p class="ms__meta" data-ms-meta>Sıcak · 350 ml</p>
+            <p class="ms__desc" data-ms-desc>Çift shot espresso, buharda ısıtılmış süt ve tatlı karamel sosun yumuşak buluşması.</p>
+          </div>
+
+          <div class="ms__controls">
+            <button class="ms__arrow" type="button" aria-label="Önceki kahve" data-ms-prev>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="ms__dots" role="group" aria-label="Kahve seç" data-ms-dots></div>
+            <button class="ms__arrow" type="button" aria-label="Sonraki kahve" data-ms-next>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="ms__hint" data-ms-hint>Kaydırdıkça sıradaki kahve gelir</p>
+        </div>
+
+        <div class="ms__stage" data-ms-stage>
+          <svg class="ms__lines" aria-hidden="true" data-ms-lines>
+            <path class="ms__line" data-line="tl" pathLength="1"/>
+            <path class="ms__line" data-line="tr" pathLength="1"/>
+            <path class="ms__line" data-line="br" pathLength="1"/>
+            <path class="ms__line" data-line="bl" pathLength="1"/>
+          </svg>
+
+          <!-- Kupa + baloncuklar tek küme: baloncuklar kupaya göre konumlanır, çizgiler kısa kalır -->
+          <div class="ms__cluster" data-ms-cluster>
+            <div class="ms__mug" data-ms-mug>
+              <span class="ms__mug-shadow" aria-hidden="true"></span>
+              <img class="ms__mug-img is-active" data-mug="caramel-latte" src="assets/images/coffees/caramel-latte.webp" width="900" height="900" alt="CoffeeClub logolu kupada Caramel Latte">
+              <img class="ms__mug-img" data-mug="cappuccino" src="assets/images/coffees/cappuccino.webp" width="900" height="900" alt="" loading="lazy" aria-hidden="true">
+              <img class="ms__mug-img" data-mug="mocha" src="assets/images/coffees/mocha.webp" width="900" height="900" alt="" loading="lazy" aria-hidden="true">
+              <img class="ms__mug-img" data-mug="flat-white" src="assets/images/coffees/flat-white.webp" width="900" height="900" alt="" loading="lazy" aria-hidden="true">
+              <img class="ms__mug-img" data-mug="hazelnut-latte" src="assets/images/coffees/hazelnut-latte.webp" width="900" height="900" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <ul class="ms__bubbles" data-ms-bubbles>
+              <li class="bubble bubble--tl" data-bubble="tl">
+                <div class="bubble__float" data-bubble-float>
+                  <div class="bubble__body" data-bubble-body>
+                    <svg class="bubble__icon" aria-hidden="true"><use href="#i-espresso"/></svg>
+                    <span class="bubble__label">Espresso</span><span class="bubble__badge">2 shot</span>
+                  </div>
+                </div>
+              </li>
+              <li class="bubble bubble--tr" data-bubble="tr">
+                <div class="bubble__float" data-bubble-float>
+                  <div class="bubble__body" data-bubble-body>
+                    <svg class="bubble__icon" aria-hidden="true"><use href="#i-milk"/></svg>
+                    <span class="bubble__label">Süt</span>
+                  </div>
+                </div>
+              </li>
+              <li class="bubble bubble--br" data-bubble="br">
+                <div class="bubble__float" data-bubble-float>
+                  <div class="bubble__body" data-bubble-body>
+                    <svg class="bubble__icon" aria-hidden="true"><use href="#i-caramel"/></svg>
+                    <span class="bubble__label">Karamel sos</span>
+                  </div>
+                </div>
+              </li>
+              <li class="bubble bubble--bl" data-bubble="bl">
+                <div class="bubble__float" data-bubble-float>
+                  <div class="bubble__body" data-bubble-body>
+                    <svg class="bubble__icon" aria-hidden="true"><use href="#i-foam"/></svg>
+                    <span class="bubble__label">Süt köpüğü</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HAKKIMIZDA ============ -->
+    <section class="section about" id="hakkimizda" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__media placeholder" data-reveal role="img" aria-label="Görsel yeri: barista kahve hazırlarken">
+          <span>Görsel: Hakkımızda (4:5)</span>
+        </div>
+        <div class="about__text">
+          <p class="eyebrow" data-reveal>Hikâyemiz</p>
+          <h2 class="section-title" id="about-title" data-reveal>Bir fincan kahveden doğan bir kulüp</h2>
+          <p data-reveal>CoffeeClub, iyi kahvenin insanları bir araya getirdiğine inananların kurduğu küçük bir mahalle kafesi. Çekirdeklerimizi küçük partiler halinde kavuruyor, her fincanı sipariş anında hazırlıyoruz.</p>
+          <p data-reveal>Burada acele yok: kitabını getir, arkadaşınla buluş ya da sadece pencere kenarında kahveni yudumla.</p>
+          <ul class="stats" data-reveal>
+            <li><strong>12+</strong><span>Demleme yöntemi</span></li>
+            <li><strong>100%</strong><span>Taze kavrum</span></li>
+            <li><strong>7/7</strong><span>Açığız</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENÜ ============ -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-reveal>Menü</p>
+          <h2 class="section-title" id="menu-title" data-reveal>Bugün ne içmek istersin?</h2>
+        </header>
+
+        <div class="tabs" data-tabs>
+          <div class="tabs__list" role="tablist" aria-label="Menü kategorileri">
+            <span class="tabs__indicator" aria-hidden="true" data-tabs-indicator></span>
+            <button class="tabs__tab" role="tab" id="tab-sicak" aria-controls="panel-sicak" aria-selected="true">Sıcak Kahveler</button>
+            <button class="tabs__tab" role="tab" id="tab-soguk" aria-controls="panel-soguk" aria-selected="false" tabindex="-1">Soğuk İçecekler</button>
+            <button class="tabs__tab" role="tab" id="tab-tatli" aria-controls="panel-tatli" aria-selected="false" tabindex="-1">Tatlılar</button>
+            <button class="tabs__tab" role="tab" id="tab-kahvalti" aria-controls="panel-kahvalti" aria-selected="false" tabindex="-1">Kahvaltı</button>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-sicak" aria-labelledby="tab-sicak">
+            <ul class="menu-grid">
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Espresso</h3><p>Yoğun, kadifemsi, kısa.</p><span class="price">₺—</span></div></li>
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Latte</h3><p>Espresso ve ipeksi süt köpüğü.</p><span class="price">₺—</span></div></li>
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Flat White</h3><p>Çift shot, ince mikro köpük.</p><span class="price">₺—</span></div></li>
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Filtre Kahve</h3><p>Günün çekirdeği, V60 ile.</p><span class="price">₺—</span></div></li>
+            </ul>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-soguk" aria-labelledby="tab-soguk" hidden>
+            <ul class="menu-grid">
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Iced Latte</h3><p>Buz gibi, dengeli.</p><span class="price">₺—</span></div></li>
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Cold Brew</h3><p>18 saat soğuk demleme.</p><span class="price">₺—</span></div></li>
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Affogato</h3><p>Dondurma üstüne espresso.</p><span class="price">₺—</span></div></li>
+            </ul>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-tatli" aria-labelledby="tab-tatli" hidden>
+            <ul class="menu-grid">
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>San Sebastian</h3><p>Yanık cheesecake.</p><span class="price">₺—</span></div></li>
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Brownie</h3><p>Bitter çikolatalı, ılık.</p><span class="price">₺—</span></div></li>
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Kruvasan</h3><p>Tereyağlı, günlük.</p><span class="price">₺—</span></div></li>
+            </ul>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-kahvalti" aria-labelledby="tab-kahvalti" hidden>
+            <ul class="menu-grid">
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Avokadolu Tost</h3><p>Ekşi maya ekmek, poşe yumurta.</p><span class="price">₺—</span></div></li>
+              <li class="menu-card"><div class="menu-card__img placeholder"></div><div class="menu-card__body"><h3>Granola Kase</h3><p>Yoğurt, mevsim meyveleri.</p><span class="price">₺—</span></div></li>
+            </ul>
+          </div>
+        </div>
+        <p class="menu__more"><a class="btn btn--primary" href="menu.html">Tüm Menüyü Gör</a></p>
+      </div>
+    </section>
+
+    <!-- ============ GALERİ / MEKÂN ============ -->
+    <section class="section gallery" id="galeri" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-reveal>Mekân</p>
+          <h2 class="section-title" id="gallery-title" data-reveal>Kendini evinde hisset</h2>
+        </header>
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-item--tall placeholder" data-reveal><span>Görsel: Salon</span></figure>
+          <figure class="gallery-item placeholder" data-reveal><span>Görsel: Latte art</span></figure>
+          <figure class="gallery-item placeholder" data-reveal><span>Görsel: Tatlılar</span></figure>
+          <figure class="gallery-item gallery-item--wide placeholder" data-reveal><span>Görsel: Pencere kenarı</span></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ YORUMLAR ============ -->
+    <section class="section reviews" id="yorumlar" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-reveal>Kulüp üyeleri ne diyor?</p>
+          <h2 class="section-title" id="reviews-title" data-reveal>Yorumlar</h2>
+        </header>
+      </div>
+      <!-- ÖRNEK İÇERİK: gerçek müşteri yorumlarıyla değiştirilecek -->
+      <div class="marquee" data-marquee>
+        <ul class="marquee__track">
+          <li class="review-card"><p>“Örnek yorum: Şehrin en samimi kahve köşesi.”</p><span>Örnek Kullanıcı</span></li>
+          <li class="review-card"><p>“Örnek yorum: Flat white'ları çok iyi.”</p><span>Örnek Kullanıcı</span></li>
+          <li class="review-card"><p>“Örnek yorum: Çalışmak için harika bir yer.”</p><span>Örnek Kullanıcı</span></li>
+          <li class="review-card"><p>“Örnek yorum: Tatlılar ev yapımı tadında.”</p><span>Örnek Kullanıcı</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ İLETİŞİM ============ -->
+    <section class="section contact" id="iletisim" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <p class="eyebrow" data-reveal>Bizi ziyaret et</p>
+          <h2 class="section-title" id="contact-title" data-reveal>Kahven hazır</h2>
+          <ul class="info-list" data-reveal>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>Adres bilgisi eklenecek</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Hafta içi 08:00 – 22:00<br>Hafta sonu 09:00 – 23:00</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              <span>Telefon eklenecek</span>
+            </li>
+          </ul>
+          <div class="contact__actions" data-reveal>
+            <a class="btn btn--primary" href="#">Yol Tarifi Al</a>
+            <a class="btn btn--secondary" href="#">Instagram</a>
+          </div>
+        </div>
+        <div class="contact__map placeholder" data-reveal role="img" aria-label="Harita yeri"><span>Harita</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <img src="assets/logo/coffeeclub-logo-light.svg" alt="CoffeeClub" width="160" height="124" loading="lazy">
+      <p>© <span data-year>2026</span> CoffeeClub. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- GSAP 3 + ScrollTrigger (ücretsiz, tüm eklentiler dahil) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

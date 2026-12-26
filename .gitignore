@@ -1,0 +1,13 @@
+# Claude araçları: siteye gerekmez, başkalarının yazdığı skill dosyaları
+.claude/skills/
+.claude/settings.local.json
+
+# Gizli anahtarlar
+.env
+.env.*
+
+# Sistem ve geçici dosyalar
+__pycache__/
+node_modules/
+Thumbs.db
+.DS_Store
