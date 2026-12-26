@@ -25,43 +25,43 @@
         {
           "name": "Türk Kahvesi",
           "desc": "Cezvede ağır ağır, bol köpüklü.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Latte",
           "desc": "Espresso ve ipeksi süt köpüğü.",
-          "price": null,
+          "price": 150,
           "soldOut": false
         },
         {
           "name": "Cappuccino",
           "desc": "Kalın, kadifemsi köpük ve bir tutam kakao.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Flat White",
           "desc": "Çift shot, ince mikro köpük.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Caramel Latte",
           "desc": "Çift shot espresso, süt ve karamel sos.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Mocha",
           "desc": "Bitter çikolata sosu, süt ve krem şanti.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Fındıklı Latte",
           "desc": "Fındık şurubu ve çıtır fındık kırıkları.",
-          "price": null,
+          "soldOut": false
+        },
+        {
+          "name": "eymen",
+          "desc": "süper eymne",
+          "price": 100,
           "soldOut": false
         }
       ]
@@ -73,31 +73,26 @@
         {
           "name": "Iced Latte",
           "desc": "Buz gibi, dengeli.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Iced Americano",
           "desc": "Espresso, soğuk su ve bol buz.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Cold Brew",
           "desc": "18 saat soğuk demleme.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Affogato",
           "desc": "Dondurma üstüne espresso.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Limonata",
           "desc": "Taze limon ve nane.",
-          "price": null,
           "soldOut": false
         }
       ]
@@ -109,19 +104,16 @@
         {
           "name": "San Sebastian",
           "desc": "Yanık cheesecake.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Brownie",
           "desc": "Bitter çikolatalı, ılık.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Kruvasan",
           "desc": "Tereyağlı, günlük.",
-          "price": null,
           "soldOut": false
         }
       ]
@@ -133,13 +125,11 @@
         {
           "name": "Avokadolu Tost",
           "desc": "Ekşi maya ekmek, poşe yumurta.",
-          "price": null,
           "soldOut": false
         },
         {
           "name": "Granola Kase",
           "desc": "Yoğurt, mevsim meyveleri.",
-          "price": null,
           "soldOut": false
         }
       ]
