@@ -5,15 +5,15 @@
       "shortName": "Sıcak",
       "items": [
         {
-          "name": "Espresso",
-          "desc": "Yoğun, kadifemsi, kısa.",
-          "price": 90,
-          "soldOut": false
-        },
-        {
           "name": "Americano",
           "desc": "Espresso ve sıcak su; sade ve uzun.",
           "price": 140,
+          "soldOut": false
+        },
+        {
+          "name": "Espresso",
+          "desc": "Yoğun, kadifemsi, kısa.",
+          "price": 90,
           "soldOut": false
         },
         {
